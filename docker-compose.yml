@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  markitdown-webui:
+    image: markitdown-webui-markitdown-webui:latest
+    container_name: markitdown-webui
+    ports:
+      - "8089:8000"
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

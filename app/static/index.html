@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MarkItDown Web UI</title>
+    <!-- Outfit Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Marked.js for Markdown Preview -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="glass-bg"></div>
+    
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fa-solid fa-file-pdf icon-gradient"></i>
+                <h1>MarkIt<span>Down</span></h1>
+            </div>
+            <p class="subtitle">Converta documentos, planilhas e PDFs em Markdown limpo para IAs</p>
+        </header>
+
+        <main>
+            <!-- Dropzone Area -->
+            <div class="drop-zone" id="drop-zone">
+                <div class="drop-zone-content">
+                    <div class="upload-icon">
+                        <i class="fa-solid fa-cloud-arrow-up"></i>
+                    </div>
+                    <h3>Arraste e solte seu arquivo aqui</h3>
+                    <p>ou clique para navegar no computador</p>
+                    <span class="file-limits">Suporta PDF, DOCX, XLSX, PPTX, ZIP, HTML, etc.</span>
+                    <input type="file" id="file-input" class="file-input" hidden>
+                </div>
+            </div>
+
+            <!-- Loader / Processing Status -->
+            <div class="loader-container" id="loader" style="display: none;">
+                <div class="spinner"></div>
+                <p id="loader-text">Enviando arquivo e processando...</p>
+            </div>
+
+            <!-- Result Section -->
+            <div class="result-section" id="result-section" style="display: none;">
+                <div class="result-header">
+                    <div class="file-info">
+                        <i class="fa-regular fa-file-lines"></i>
+                        <span id="output-filename">documento.md</span>
+                    </div>
+                    <div class="actions">
+                        <button class="btn btn-secondary" id="btn-copy">
+                            <i class="fa-regular fa-copy"></i> Copiar
+                        </button>
+                        <button class="btn btn-primary" id="btn-download">
+                            <i class="fa-solid fa-download"></i> Baixar .md
+                        </button>
+                    </div>
+                </div>
+
+                <div class="tabs-container">
+                    <div class="tabs">
+                        <button class="tab-btn active" data-tab="preview">Visualização</button>
+                        <button class="tab-btn" data-tab="raw">Código Puro</button>
+                    </div>
+                    
+                    <div class="tab-content active" id="tab-preview">
+                        <div class="markdown-body" id="preview-area"></div>
+                    </div>
+                    
+                    <div class="tab-content" id="tab-raw">
+                        <textarea class="raw-markdown" id="raw-area" readonly></textarea>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>MarkItDown Web UI • Alimentado pelo homelab Gandalf</p>
+        </footer>
+    </div>
+
+    <!-- Notification Toast -->
+    <div class="toast" id="toast">
+        <i class="fa-solid fa-check-circle"></i>
+        <span id="toast-message">Copiado com sucesso!</span>
+    </div>
+
+    <script src="/static/app.js"></script>
+</body>
+</html>
